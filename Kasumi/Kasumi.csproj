@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -10,23 +10,23 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DSharpPlus" Version="5.0.0-nightly-02524" />
-    <PackageReference Include="DSharpPlus.CommandsNext" Version="5.0.0-nightly-02524" />
-    <PackageReference Include="DSharpPlus.SlashCommands" Version="5.0.0-nightly-02524" />
-    <PackageReference Include="DSharpPlus.VoiceNext" Version="5.0.0-nightly-02524" />
+    <PackageReference Include="DSharpPlus" Version="5.0.0-nightly-02625" />
+    <PackageReference Include="DSharpPlus.CommandsNext" Version="5.0.0-nightly-02625" />
+    <PackageReference Include="DSharpPlus.SlashCommands" Version="5.0.0-nightly-02625" />
+    <PackageReference Include="DSharpPlus.VoiceNext" Version="5.0.0-nightly-02603" />
     <PackageReference Include="Flurl.Http" Version="4.0.2" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.1">
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.1" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.1" />
-    <PackageReference Include="MongoDB.Driver" Version="3.4.0" />
-    <PackageReference Include="System.Linq.Async" Version="6.0.3" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.1" />
+    <PackageReference Include="MongoDB.Driver" Version="3.14.2" />
+    <PackageReference Include="System.Linq.Async" Version="7.0.1" />
   </ItemGroup>
-  
-  
-  
+
+
+
   <ItemGroup>
     <None Update="config.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>

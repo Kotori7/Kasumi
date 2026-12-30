@@ -33,7 +33,7 @@ namespace Kasumi
             DiscordClientBuilder clientBuilder = DiscordClientBuilder.CreateDefault(
                 config.Token,
                 DiscordIntents.All);
-            
+
             // Events
             clientBuilder.ConfigureEventHandlers(
                 b => b.HandleSessionCreated((s, e) => Client_SessionCreated(s, e))
@@ -47,9 +47,9 @@ namespace Kasumi
                 EnableDms = true,
                 StringPrefixes = new List<string> { config.Prefix }
             };
-            
+
             IsDevelopment = config.Dev;
-            
+
             // Register CommandsNext
             clientBuilder.UseCommandsNext(cne =>
             {
@@ -72,25 +72,25 @@ namespace Kasumi
                 else
                     slash.RegisterCommands<SlashCommands.SlashCommands>();
             });
-            
+
             Client = clientBuilder.Build();
-            
+
             StartTime = DateTime.Now;
-            
+
             TelemetryClient = new(config.NewRelicID, config.NewRelicKey);
 
             var settings = MongoClientSettings.FromConnectionString(config.MongoDBUrl);
-            settings.ServerApi = new ServerApi(ServerApiVersion.V1);
-            MongoClient = new MongoClient(settings);
+            settings.ServerApi = new (ServerApiVersion.V1);
+            MongoClient = new (settings);
 
-            Version = "1.2.0";
+            Version = "1.3.0";
         }
 
         public async Task Start()
         {
-            Client.Logger.Log(LogLevel.Information, new EventId(100, "Startup"), 
+            Client.Logger.Log(LogLevel.Information, new EventId(100, "Startup"),
                 $"Starting Kasumi version {Version} ({(IsDevelopment ? "development" : "production")})");
-            
+
             Client.Logger.Log(LogLevel.Information,  new EventId(100, "Startup"),
                 $"Connecting to MongoDB Server: {MongoClient.Settings.Server.Host}:{MongoClient.Settings.Server.Port}");
             try
@@ -105,7 +105,7 @@ namespace Kasumi
             {
                 Client.Logger.Log(LogLevel.Critical, new EventId(100, "Startup"), ex, "Error connecting to MongoDB");
             }
-            
+
             await Client.ConnectAsync();
 
             if (!IsDevelopment)
@@ -115,7 +115,7 @@ namespace Kasumi
                 Thread metricsThread = new Thread(RunMetrics);
                 metricsThread.Start();
             }
-            
+
             await Task.Delay(-1);
         }
 
@@ -123,11 +123,11 @@ namespace Kasumi
         {
             int interval;
             interval = IsDevelopment ? 10000 : 60000;
-            
+
             while (true)
             {
                 await Task.Delay(10000);
-                
+
                 MetricPayload pingPayload = new()
                 {
                     Name = "kasumi.ping",
@@ -142,7 +142,7 @@ namespace Kasumi
                 };
 
                 if (!IsDevelopment) await TelemetryClient.SendMetrics(new [] {pingPayload, serverPayload}, interval);
-                
+
                 await Task.Delay(interval - 10000);
             }
 
@@ -167,10 +167,10 @@ namespace Kasumi
                 await e.Context.Channel.SendMessageAsync("You can't run that command here.");
                 return;
             }
-            
+
             if (e.Exception.GetType().Name == "CommandNotFoundException")
                 return;
-            
+
             await e.Context.Channel.SendMessageAsync(
                 $"There was a problem running that command, and a {e.Exception.GetType().Name} occured.\n" +
                 $"More info: ```{e.Exception.Message}```");
@@ -202,18 +202,18 @@ namespace Kasumi
         {
             client.Logger.Log(LogLevel.Information, new EventId(701, "GuildAvailable"),
                 $"Guild available: {e.Guild.Name}");
-            
+
             return Task.CompletedTask;
         }
 
         private static Task Client_SessionCreated(DiscordClient client, DSharpPlus.EventArgs.SessionCreatedEventArgs e)
         {
-            client.Logger.Log(LogLevel.Information, new EventId(700, "ClientReady"), 
+            client.Logger.Log(LogLevel.Information, new EventId(700, "ClientReady"),
                 "Client ready!");
-            
-            client.Logger.Log(LogLevel.Information, new EventId(700, "ClientReady"), 
+
+            client.Logger.Log(LogLevel.Information, new EventId(700, "ClientReady"),
                 $"Logged in as {client.CurrentUser.Username}#{client.CurrentUser.Discriminator} ({client.CurrentUser.Id})");
-            
+
             return Task.CompletedTask;
         }
     }
